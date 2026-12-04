@@ -6,6 +6,7 @@
 - Add the standalone source-copy JavaScript mn04 entry, declarations, package-owned
   PCM frontend, integrity checks, session reuse/disposal and explicit padding.
 - Add actual-entry browser verification, numeric-refusal and lifecycle tests.
+- Pin the verified org-controlled HF mn04 artifact revision and all DSP/vocabulary hashes.
 - Record the upstream author checkpoint MIT/commercial-use clarification.
   Python keeps its mn10 default and existing checkpoint identities.
 

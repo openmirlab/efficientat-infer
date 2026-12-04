@@ -15,7 +15,7 @@ export function outputSemantics(){return {...SEMANTICS};}
 function abort(signal){if(signal?.aborted)throw new DOMException('Analysis aborted','AbortError');}
 function roundHalfEven(x){const lo=Math.floor(x),frac=x-lo;return frac<.5?lo:frac>.5?lo+1:lo%2?lo+1:lo;}
 function validateArtifacts(assets){
-  if(!assets)throw new TypeError('Supply verified artifacts; the default HF revision is not published yet');
+  if(!assets)throw new TypeError('Supply the complete verified artifact manifest');
   for(const key of ASSET_KEYS)if(!assets[key]||typeof assets[key].url!=='string'||!assets[key].url||!SHA.test(assets[key].sha256??''))throw new TypeError(`Artifact ${key} requires URL and matching SHA-256`);
   return Object.fromEntries(ASSET_KEYS.map(key=>[key,Object.freeze({...assets[key]})]));
 }

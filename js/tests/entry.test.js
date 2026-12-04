@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {createEfficientAT,outputSemantics} from '../index.js';
+import {createEfficientAT,outputSemantics,ARTIFACTS} from '../index.js';
 import {createFrontend} from '../frontend.js';
 
 const encoder=new TextEncoder();
@@ -24,6 +24,15 @@ function fixture({badHash=false,wrongNames=false,badOutput=false,failLoad=false,
 const pcm=()=>new Float32Array(8000).fill(.05);
 
 test('semantics discovery needs no model or download',()=>{const s=outputSemantics();assert.equal(s.sampleRate,32000);assert.equal(s.timestamps,'not produced');assert.match(s.scores,/independent/);});
+test('default HF assets share a fixed immutable revision and complete hashes',()=>{
+  const revisions=new Set();assert.equal(Object.keys(ARTIFACTS).length,4);
+  for(const asset of Object.values(ARTIFACTS)){
+    assert.match(asset.url,/^https:\/\/huggingface\.co\/openmirlab\/efficientat-onnx\/resolve\/[0-9a-f]{40}\//);
+    assert.match(asset.sha256,/^[0-9a-f]{64}$/);assert.ok(Object.isFrozen(asset));
+    revisions.add(new URL(asset.url).pathname.split('/')[4]);
+  }
+  assert.equal(revisions.size,1);assert.ok(Object.isFrozen(ARTIFACTS));
+});
 test('malformed sparse pairs fail frontend construction before model loading',()=>{
   const data=JSON.parse(new TextDecoder().decode(bytes.frontend));
   data.mel[0]=[{0:1,1:1,length:2}];

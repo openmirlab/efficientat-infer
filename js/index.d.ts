@@ -27,4 +27,4 @@ export interface EfficientAT {
 export function createEfficientAT(options:{ort:OrtLike;artifacts?:Artifacts;fetch?:typeof globalThis.fetch;executionProviders?:string[];onProgress?:(value:Progress)=>void}):EfficientAT;
 export function outputSemantics():Semantics;
 export const SAMPLE_RATE:32000;
-export const ARTIFACTS:Readonly<Artifacts>|null;
+export const ARTIFACTS:Readonly<Artifacts>;

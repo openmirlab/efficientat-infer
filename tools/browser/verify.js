@@ -8,6 +8,7 @@ const reference=await(await fetch('./fixtures/reference.json')).json();
 const artifacts=query.has('hosted')?undefined:(await(await fetch('./config.json')).json()).artifacts;
 const state=window.result={state:'initializing',browser:navigator.userAgent,ort:'1.23.2',provider:'wasm',fixtures:[],sessions:0,releases:0};
 state.assetRoute=query.has('hosted')?'pinned hosted default':'explicit verified local assets';
+state.network=[];
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const ranking=a=>Array.from(a,(_,i)=>i).sort((i,j)=>a[j]-a[i]||i-j).slice(0,5);
 function compare(result,item){
@@ -23,7 +24,13 @@ try{
   const runtime={Tensor:ort.Tensor,InferenceSession:{async create(...args){const native=await ort.InferenceSession.create(...args);state.sessions++;return {
     inputNames:native.inputNames,outputNames:native.outputNames,run:native.run.bind(native),async release(){state.releases++;await native.release();},
   };}}};
-  const analyzer=createEfficientAT({ort:runtime,artifacts});
+  const fetchAsset=async(url,options)=>{
+    const response=await fetch(url,{...options,credentials:'omit'});
+    const requested=new URL(url,location.href),resolved=new URL(response.url);
+    state.network.push({requested:requested.origin+requested.pathname,resolved:resolved.origin+resolved.pathname,status:response.status,responseType:response.type,credentials:'omit'});
+    return response;
+  };
+  const analyzer=createEfficientAT({ort:runtime,artifacts,fetch:fetchAsset});
   const selected=query.has('case')?reference.cases.filter(x=>x.name===query.get('case')):reference.cases;
   if(!selected.length)throw Error('No selected fixture');
   for(const item of selected){

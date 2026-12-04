@@ -30,13 +30,11 @@ Web Crypto. No registry package named `@openmirlab/efficientat-infer` is implied
 by the source package metadata. The complete ORT distribution copy is the tested
 simple route; the browser fetches only assets needed by its selected provider.
 
-During publication preparation `ARTIFACTS` is `null`, so supply an explicit
-four-asset manifest. A finalized immutable HF pin is filled into `artifacts.js`
-before the default hosted route is declared ready. For a local verified export,
-serve `efficientat-mn04.onnx`, `frontend.json`, `labels.json`, and `mids.json`
-under `/models/efficientat/`; construct `model-assets.json` from that export's
-`verification.json` file hashes. The development consumer helper below performs
-this configuration and copy step, and that complete route is tested.
+The default manifest in `artifacts.js` pins [the verified HF revision](https://huggingface.co/openmirlab/efficientat-onnx/tree/d6ba82db26b1edb479db7281f40ff839cf29d877)
+and the SHA-256 of `efficientat-mn04.onnx`, `frontend.json`, `labels.json`, and
+`mids.json`. The browser downloads these public files without a token and checks
+all bytes before model creation. No Python export is needed to consume them.
+The helper below also supports an explicit local verified export for development.
 
 The manifest shape is `{model, frontend, labels, mids}`, each a
 `{url, sha256}` pair. To mirror or override any URL, provide its explicit expected
@@ -51,11 +49,10 @@ does not resample its samples.
 ```html
 <script src="/vendor/ort/ort.min.js"></script>
 <script type="module">
-  import {createEfficientAT, ARTIFACTS} from '/vendor/efficientat/index.js';
+  import {createEfficientAT} from '/vendor/efficientat/index.js';
   ort.env.wasm.wasmPaths = '/vendor/ort/';
   ort.env.wasm.numThreads = 1;
-  const artifacts = ARTIFACTS ?? await (await fetch('/model-assets.json')).json();
-  const tagger = createEfficientAT({ort, artifacts});
+  const tagger = createEfficientAT({ort});
   const audio = Float32Array.from({length: 32000}, (_, i) =>
     0.1 * Math.sin(2 * Math.PI * 440 * i / 32000));
   try {
@@ -129,11 +126,12 @@ and inspect `window.result`. The actual copied public entry must pass all 14
 fixtures plus session reuse, disposal/reload and pre-abort checks. It compares
 all scores, embeddings, top-1 and top-5 against a fresh unpatched native session.
 The 300-second case repeats a source excerpt and is a scaling test, not another
-independent song. Node lifecycle tests use explicit download/ORT sentinels:
+independent song.
 
-Once the pinned HF default is installed, `?hosted=1` exercises that default route
+`?hosted=1` exercises the pinned public HF default route
 instead of the explicit local model manifest; `?case=song-0.25s` selects a recovery
-smoke. Neither query changes the public entry or its numeric contract.
+smoke. Neither query changes the public entry or its numeric contract. Node lifecycle
+tests use explicit download/ORT sentinels:
 
 ```sh
 node --test js/tests/*.test.js

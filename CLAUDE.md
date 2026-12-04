@@ -93,8 +93,8 @@ DSP constants; `js/spectral.js` retains the credited FFT. Canonical JS PCM is mo
 finite float32 at32000Hz, and padding is an explicit per-call option. Scores are
 independent sigmoid values; embedding384 is unnormalized and not text-aligned.
 No output event timestamps, automatic windows or implicit resampling exist.
-The source preparation manifest remains explicit until final immutable HF pins
-are supplied. No npm registry publication is required.
+`js/artifacts.js` pins HF revision `d6ba82db26b1edb479db7281f40ff839cf29d877`
+and all four asset SHA-256s. Custom manifests must preserve explicit URL/hash pairs. No npm registry publication is required.
 
 Verification additions (run Python commands in the intended prepared environment):
 
