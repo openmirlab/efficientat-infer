@@ -22,6 +22,8 @@ efficientat-infer = "efficientat_infer.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "build>=1.2", "ruff>=0.12"]
+# The tool explicitly selects the legacy exporter with dynamo=False.
+onnx = ["torch>=2.5", "onnx>=1.16", "onnxruntime>=1.18", "scipy>=1.10"]
 
 [tool.hatch.version]
 path = "src/efficientat_infer/__about__.py"
@@ -34,7 +36,7 @@ packages = ["src/efficientat_infer"]
 "docs/TORCHVISION_LICENSE" = "efficientat_infer/licenses/TORCHVISION_LICENSE.txt"
 
 [tool.hatch.build.targets.sdist]
-include = ["src/", "tests/", "tools/", "docs/", "README.md", "CLAUDE.md", "CHANGELOG.md", "LICENSE", "NOTICE", "pyproject.toml", ".gitignore", ".github/"]
+include = ["src/", "tests/", "tools/", "docs/", "js/", "README.md", "CLAUDE.md", "CHANGELOG.md", "LICENSE", "NOTICE", "pyproject.toml", ".gitignore", ".github/"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

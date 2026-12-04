@@ -19,5 +19,8 @@ included in the wheel. The binary TorchVision runtime is not a dependency.
 
 The 527-label AudioSet class CSV is included as a small vocabulary asset.
 AudioSet ontology is CC BY-SA 4.0; dataset is CC BY 4.0. Model weights are not
-bundled. Their license is not separately stated in the upstream release.
+bundled. The release does not carry a separate checkpoint LICENSE. Repository MIT plus
+the author's affirmative reply about checkpoint MIT/commercial use is the
+documented basis for this package's model distribution:
+https://github.com/fschmid56/EfficientAT/issues/44#issuecomment-5576247702
 This is an independent package, not an official EfficientAT release.

@@ -2,9 +2,9 @@
   "release": "v0.0.1",
   "source_repo": "fschmid56/EfficientAT",
   "source_revision": "a425fdce92572e602a1d5634799bd9f1f2efa806",
-  "updated_at": "2026-11-12",
+  "updated_at": "2026-12-04",
   "code_license": "MIT",
-  "checkpoint_license": "not separately stated in the upstream release",
+  "checkpoint_license": "MIT repository license; author confirms checkpoint commercial use in issue44",
   "labels": {
     "namespace": "Google AudioSet MID",
     "sha256": "cdd1049833c4b86127c2773ac0d14a2754b6a6d0d1798002ed5c66e699708429",
@@ -23,5 +23,6 @@
       "size": 19708753,
       "sha256": "0bd7dc2443af498c289a2e739f02ebb515d6aa3fd3ab9db539c86123ae368a4e"
     }
-  }
+  },
+  "checkpoint_license_source": "https://github.com/fschmid56/EfficientAT/issues/44#issuecomment-5576247702"
 }

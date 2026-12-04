@@ -103,7 +103,7 @@ with EfficientATSession("mn10", checkpoint_dir="/path/to/weights", offline=True)
     result = session.infer("audio.wav")
 ```
 
-`checkpoint_config=` accepts a validated JSON registry with alternate URLs, filenames and hashes for compatible mn04/mn10 architecture checkpoints. The upstream code is MIT; the release does not state a separate checkpoint license. Record that distinction before any public redistribution of weights.
+`checkpoint_config=` accepts a validated JSON registry with alternate URLs, filenames and hashes for compatible mn04/mn10 architecture checkpoints. The repository is MIT. The author answered the checkpoint MIT/commercial-use question affirmatively in [issue #44](https://github.com/fschmid56/EfficientAT/issues/44#issuecomment-5576247702). This is the documented basis for model distribution; the release still has no separate checkpoint LICENSE. Preserve that clarification and original model credit in derived artifacts.
 
 ## CLI
 
@@ -118,6 +118,21 @@ The JSON contains all 527 scores, MIDs, labels, the embedding and result metadat
 
 Model checkpoints, private audio, datasets, training/evaluation code or research experiment logs. The test suite includes only generated audio and compact original-output fixtures.
 
+## JavaScript and ONNX
+
+The separate [JavaScript entry](js/README.md) supports **mn04 only**, canonical mono float32 PCM at **32000 Hz**, and a caller-owned `onnxruntime-web` runtime. It returns all 527 native sigmoid scores, AudioSet labels/MIDs and the unnormalized 384-value backbone embedding. Python retains its existing mn10 default. There is no implicit ten-second segmentation, resampling or padding; `padToSeconds` is explicit and affects the whole-input result. The source-copy installation requires no npm registry release or build.
+
+`createEfficientAT({ ort, artifacts })` lazily verifies/downloads its four model/DSP/vocabulary assets, reuses one ONNX session, and provides `analyze()` and `dispose()`. Disposal frees resident resources; a later analysis reloads. File decoding, downmixing and conversion to 32 kHz belong to the host. Only Chromium CPU WASM has been verified. The frontend is synchronous, so use a host Worker to avoid blocking the UI; Worker execution and interrupting an active ONNX kernel are not claimed by this delivery. The JS guide states actual abort boundaries and complete installation steps. The default manifest pins the verified [openmirlab/efficientat-onnx](https://huggingface.co/openmirlab/efficientat-onnx) revision and every asset SHA-256.
+
+Export tooling is optional and excluded from runtime dependencies:
+
+```bash
+python -m pip install '.[onnx]'
+python tools/export_onnx.py /path/to/verified-assets music-32000-mono.wav
+```
+
+The exporter stages the complete graph/frontend/labels/MIDs set, compares against an independently loaded unpatched native session, and promotes only after all gates pass. Default generated controls include short nonzero harmonics, explicit padding and silence; each supplied canonical music file adds a gate. Failures preserve a previous output directory. `--candidate` verifies already exported bytes through the same gates. ONNX input is normalized native mel float32 `[1,128,frames]`; outputs are `scores [1,527]` and `embedding [1,384]`, opset17. The JS entry owns PCM-to-mel conversion.
+
 ## Development
 
 ```bash
@@ -131,7 +146,7 @@ The committed fixture was captured by `tools/capture_upstream.py` from upstream 
 
 ## License
 
-The extracted model code is MIT. The retained TorchAudio math is BSD-2-Clause and the TorchVision compatibility wrapper is BSD-3-Clause; see [NOTICE](NOTICE) and the licenses under `docs/`. AudioSet label/ontology terms are separate. This is an independent openmirlab integration; model research and training belong to the cited authors.
+The extracted model code is MIT. The retained TorchAudio math is BSD-2-Clause and the TorchVision compatibility wrapper is BSD-3-Clause; see [NOTICE](NOTICE) and the licenses under `docs/`. AudioSet label/ontology terms are separate. The checkpoint licensing basis is the repository MIT license and the linked author clarification, retained in the registry. This is an independent openmirlab integration; model research and training belong to the cited authors.
 
 ## Support
 

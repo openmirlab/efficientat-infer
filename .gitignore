@@ -7,3 +7,6 @@ __pycache__/
 *.pyc
 *.pt
 *.pth
+*.onnx
+node_modules/
+js/node_modules/
