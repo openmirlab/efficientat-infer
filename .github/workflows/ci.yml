@@ -17,3 +17,13 @@ jobs:
       - run: python -m pip install '.[dev]'
       - run: python -m pytest -q
       - run: python -m build
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm --prefix js test
+      - run: npm install --prefix js --no-save --ignore-scripts typescript@5.9.3 onnxruntime-web@1.23.2
+      - run: js/node_modules/.bin/tsc --noEmit --strict --module nodenext --moduleResolution nodenext --target es2022 --lib es2022,dom js/tests/types.ts

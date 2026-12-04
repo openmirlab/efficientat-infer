@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Add a staged, native-verified mn04 ONNX exporter and optional `[onnx]` tooling.
+- Add the standalone source-copy JavaScript mn04 entry, declarations, package-owned
+  PCM frontend, integrity checks, session reuse/disposal and explicit padding.
+- Add actual-entry browser verification, numeric-refusal and lifecycle tests.
+- Record the upstream author checkpoint MIT/commercial-use clarification.
+  Python keeps its mn10 default and existing checkpoint identities.
+
 - Make the GitHub repository public (2026-11-12); not on PyPI and no weights are
   rehosted. Document installation from GitHub.
 - Align README sections with OpenMIRLab style and document the public GitHub
