@@ -7,7 +7,7 @@ const f=Math.fround;
 function reflect(i,n){const p=2*(n-1);i=((i%p)+p)%p;return i<n?i:p-i;}
 export function createFrontend(assets){
   if(assets.sample_rate!==32000||assets.n_fft!==1024||assets.hop!==320||assets.window?.length!==800||assets.mel?.length!==128)throw new Error('Invalid EfficientAT frontend contract');
-  if(!assets.window.every(Number.isFinite)||!assets.mel.every(row=>Array.isArray(row)&&row.every(pair=>pair.length===2&&Number.isInteger(pair[0])&&pair[0]>=0&&pair[0]<=512&&Number.isFinite(pair[1]))))throw new Error('Invalid EfficientAT frontend values');
+  if(!assets.window.every(Number.isFinite)||!assets.mel.every(row=>Array.isArray(row)&&row.every(pair=>Array.isArray(pair)&&pair.length===2&&Number.isInteger(pair[0])&&pair[0]>=0&&pair[0]<=512&&Number.isFinite(pair[1]))))throw new Error('Invalid EfficientAT frontend values');
   return function frontend(audio){
     const n=audio.length-1,pre=new Float32Array(n),frames=1+Math.floor(n/320),mel=new Float32Array(128*frames);
     for(let i=0;i<n;i++)pre[i]=f(audio[i+1]+f(f(-0.97)*audio[i]));

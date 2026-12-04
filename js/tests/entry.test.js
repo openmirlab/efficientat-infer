@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createEfficientAT,outputSemantics} from '../index.js';
+import {createFrontend} from '../frontend.js';
 
 const encoder=new TextEncoder();
 const bytes={model:new Uint8Array([1,2,3]),frontend:encoder.encode(JSON.stringify({sample_rate:32000,n_fft:1024,hop:320,window:Array(800).fill(1),mel:Array.from({length:128},()=>[[1,1]])})),
@@ -23,6 +24,11 @@ function fixture({badHash=false,wrongNames=false,badOutput=false,failLoad=false,
 const pcm=()=>new Float32Array(8000).fill(.05);
 
 test('semantics discovery needs no model or download',()=>{const s=outputSemantics();assert.equal(s.sampleRate,32000);assert.equal(s.timestamps,'not produced');assert.match(s.scores,/independent/);});
+test('malformed sparse pairs fail frontend construction before model loading',()=>{
+  const data=JSON.parse(new TextDecoder().decode(bytes.frontend));
+  data.mel[0]=[{0:1,1:1,length:2}];
+  assert.throws(()=>createFrontend(data),/frontend values/);
+});
 test('configuration requires valid runtime and complete URL/hash pairs',()=>{
   assert.throws(()=>createEfficientAT({}),/ort/);
   const {ort,fetch}=fixture();assert.throws(()=>createEfficientAT({ort,fetch,artifacts:{...artifacts,model:{url:'x'}}}),/SHA/);
