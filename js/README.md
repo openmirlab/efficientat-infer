@@ -121,13 +121,19 @@ node tools/prepare_js_consumer.mjs /path/to/consumer /path/to/export \
 The two source recordings, exact identities and license-text URLs are pinned by
 the native fixture tool. Canonical PCM, models and reference arrays remain local.
 The helper copies exactly the runtime sources/notices, verified model assets,
-generated fixtures and supplied ORT distribution into a fresh consumer directory.
+generated fixtures and supplied ORT distribution into a fresh consumer directory,
+dereferencing runtime symlinks so the copied assets are independent. Repeating the
+setup refreshes that selected consumer safely.
 Serve that directory over localhost and open `index.html`; wait for `window.done`
 and inspect `window.result`. The actual copied public entry must pass all 14
 fixtures plus session reuse, disposal/reload and pre-abort checks. It compares
 all scores, embeddings, top-1 and top-5 against a fresh unpatched native session.
 The 300-second case repeats a source excerpt and is a scaling test, not another
 independent song. Node lifecycle tests use explicit download/ORT sentinels:
+
+Once the pinned HF default is installed, `?hosted=1` exercises that default route
+instead of the explicit local model manifest; `?case=song-0.25s` selects a recovery
+smoke. Neither query changes the public entry or its numeric contract.
 
 ```sh
 node --test js/tests/*.test.js

@@ -5,8 +5,9 @@ import {createEfficientAT} from './vendor/efficientat/index.js';
 const status=document.getElementById('status');
 const query=new URLSearchParams(location.search);
 const reference=await(await fetch('./fixtures/reference.json')).json();
-const {artifacts}=await(await fetch('./config.json')).json();
+const artifacts=query.has('hosted')?undefined:(await(await fetch('./config.json')).json()).artifacts;
 const state=window.result={state:'initializing',browser:navigator.userAgent,ort:'1.23.2',provider:'wasm',fixtures:[],sessions:0,releases:0};
+state.assetRoute=query.has('hosted')?'pinned hosted default':'explicit verified local assets';
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const ranking=a=>Array.from(a,(_,i)=>i).sort((i,j)=>a[j]-a[i]||i-j).slice(0,5);
 function compare(result,item){
